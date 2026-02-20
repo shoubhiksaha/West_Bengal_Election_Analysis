@@ -498,3 +498,34 @@ with tab3:
     """)
     else:
         st.warning("No data available for strategy analysis.")
+        
+    st.divider()
+    
+    # --- HISTORICAL BJP WINS FEATURE ---
+    st.subheader("Historical BJP Wins (All Years)")
+    
+    # Filter global df for the selected constituency (already done at top of app: 'df' variable)
+    # Find all instances where BJP won
+    bjp_wins = df[df['Winner'] == 'BJP'].copy()
+    
+    if not bjp_wins.empty:
+        # Group by Booth to get the list of years BJP won that booth
+        bjp_win_summary = bjp_wins.groupby('Booth')['Year'].apply(lambda x: ', '.join(map(str, sorted(list(x))))).reset_index()
+        bjp_win_summary.columns = ['Booth', 'Years Won']
+        
+        # Count total times won
+        win_counts = bjp_wins.groupby('Booth').size().reset_index(name='Total Times Won')
+        bjp_win_summary = bjp_win_summary.merge(win_counts, on='Booth')
+        
+        # Sort by most times won, then booth number
+        bjp_win_summary = bjp_win_summary.sort_values(['Total Times Won', 'Booth'], ascending=[False, True])
+        
+        total_unique_booths = len(bjp_win_summary)
+        
+        st.info(f"🏆 BJP has won in **{total_unique_booths}** distinct booths at least once across all recorded years.")
+        
+        with st.expander("View All Historical BJP Wins"):
+            st.dataframe(bjp_win_summary, use_container_width=True, hide_index=True)
+    else:
+        st.info("No historical data found where BJP was the winner for this constituency.")
+
