@@ -524,7 +524,7 @@ with tab3:
         
         st.info(f"🏆 BJP has won in **{total_unique_booths}** distinct booths at least once across all recorded years.")
         
-        with st.expander("View All Historical BJP Wins"):
+        with st.expander("View All Historical BJP Wins", expanded=True):
             st.dataframe(bjp_win_summary, use_container_width=True, hide_index=True)
     else:
         st.info("No historical data found where BJP was the winner for this constituency.")
