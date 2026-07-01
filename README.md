@@ -1,10 +1,14 @@
 # West Bengal Election Analysis
 
-A Streamlit-based election analytics dashboard for exploring booth-level voting patterns in West Bengal constituencies across multiple election years. The project cleans raw constituency CSV files, consolidates vote data, and presents interactive visual insights for historical analysis and 2026 strategy planning.
+A Streamlit-based election analytics dashboard for exploring booth-level voting patterns in West Bengal constituencies across multiple election years. The project cleans raw constituency CSV files and transforms them into a normalized dataset for interactive analysis.
+
+## Live App
+
+🌐 **https://westbengalelectionanalysis.streamlit.app/**
 
 ## Overview
 
-This application is designed to help users understand constituency-level election trends through:
+This application helps users understand constituency-level election trends through:
 
 - Historical vote-share analysis by year
 - Booth-wise margin exploration
